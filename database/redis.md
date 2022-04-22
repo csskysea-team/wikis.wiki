@@ -44,7 +44,7 @@ outputs below:
 
 
 127.0.0.1:6379> info keyspace
-# Keyspace
+
 db0:keys=11923407,expires=0,avg_ttl=0
 db1:keys=1412,expires=0,avg_ttl=0
 db2:keys=5,expires=2,avg_ttl=10148
@@ -52,7 +52,7 @@ db3:keys=2,expires=2,avg_ttl=17755
 db4:keys=4,expires=1,avg_ttl=17399
 
 127.0.0.1:6379> info memory
-# Memory
+
 used_memory:3476245288
 used_memory_human:3.24G
 used_memory_rss:3995889664
@@ -78,12 +78,13 @@ lazyfree_pending_objects:0
 why so many keys not free up and no expiration time? so we need search more detail.
 
 
-# set rbd tools
+to set rbd tools
+```
 pip install rdbtools
 
 rdb -c memory /var/lib/redis/6379/dump.rdb > /path/output.txt
 then check the detail in the output.txt 
-
+```
 
 ...
 11833502 0,hash,Token:token-383d9ae46ac24a398c78c40edffc4c8f,262,ziplist,5,28,
